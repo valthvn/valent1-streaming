@@ -1,8 +1,10 @@
-# valent1-streaming
+<div align="center">
+  <img src="assets/icon.png" alt="StreamFlow Logo" width="128">
+  <h1>✨ StreamFlow ✨</h1>
+  <p><strong>A cross-platform (iOS / Android / web) HLS streaming app template — custom player, offline downloads, favorites & watch history, voice search, and your own sources.</strong></p>
+</div>
 
-A cross-platform (iOS / Android) video streaming app template built with
-**Expo 57 + React Native 0.86 + TypeScript**: custom HLS player, offline
-downloads, favorites & watch history, voice search, and your own sources.
+Built with **Expo 57 + React Native 0.86 + TypeScript**.
 
 It runs **fully locally out of the box** — a bundled demo catalogue of
 freely redistributable sample streams, no account and no server required.
@@ -12,7 +14,7 @@ can be plugged in through environment variables when you need them.
 > This is a player/template project. Bring your own catalogue and only
 > play content you have the rights to distribute.
 
-## Features
+## ⚙️ Features
 
 - **Custom HLS player** (`src/components/VideoPlayerView.tsx`) — adaptive
   variants, audio/subtitle track selection from real playlist metadata,
@@ -36,18 +38,22 @@ can be plugged in through environment variables when you need them.
 - **Optional TMDB enrichment** — trending rails and episode stills when
   a TMDB read token is configured.
 
-## Screenshots
+## 🖼️ Screenshots
 
 Captured from the Expo web build at phone size, with a populated catalogue:
 
-<p>
-  <img src="assets/screenshots/home.png" alt="Home — featured series coverflow and popular movies" width="220">
-  <img src="assets/screenshots/detail.png" alt="Detail page — hero, episodes and plot" width="220">
-  <img src="assets/screenshots/catalog.png" alt="Catalogue — search and poster grid" width="220">
-  <img src="assets/screenshots/sources.png" alt="Profile — add your own HLS sources" width="220">
-</p>
+<table>
+  <tr>
+    <td align="center"><img src="assets/screenshots/home.png" width="280"/><br/><sub><b>Home</b></sub></td>
+    <td align="center"><img src="assets/screenshots/detail.png" width="280"/><br/><sub><b>Detail & episodes</b></sub></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="assets/screenshots/catalog.png" width="280"/><br/><sub><b>Catalogue & search</b></sub></td>
+    <td align="center"><img src="assets/screenshots/sources.png" width="280"/><br/><sub><b>Your own sources</b></sub></td>
+  </tr>
+</table>
 
-## Quick start
+## 🚀 Quick start
 
 Requirements: Node ≥ 18, and the Expo CLI via `npx` (no global install).
 
@@ -70,7 +76,7 @@ Useful scripts:
 | `npm run benchmark` | Catalogue/index micro-benchmarks |
 | `npx expo export` | Production JS bundle smoke test |
 
-## Configuration
+## 🔧 Configuration
 
 All configuration is build-time, via `.env` (see [`.env.example`](.env.example)).
 `EXPO_PUBLIC_*` values are embedded in the app binary — never put a
@@ -100,14 +106,14 @@ catalogue remotely:
 `node scripts/validate-catalog.cjs <file-or-url>` validates a catalogue
 against the same rules the app enforces at runtime.
 
-## Optional backend (`server/`)
+## 🗄️ Optional backend (`server/`)
 
 Docker Compose stack: PocketBase (accounts + sync collections), Caddy
 (single public entrypoint, automatic HTTPS), and an optional hardened
 HLS repair proxy that only fetches allowlisted hostnames.
 See [`server/README.md`](server/README.md) to self-host it.
 
-## Project structure
+## 📁 Project structure
 
 ```
 App.tsx                  # app shell: auth gate, tabs, player/detail overlays
@@ -127,7 +133,7 @@ tests/                   # node:test suites + python server tests
 
 See [`docs/design-system.md`](docs/design-system.md) for the visual tokens.
 
-## Building native apps
+## 📱 Building native apps
 
 - **EAS Build**: `eas build --profile preview` (create your own Expo
   project first — no project id is committed on purpose).
@@ -138,13 +144,13 @@ See [`docs/design-system.md`](docs/design-system.md) for the visual tokens.
 Before publishing your own build, change `bundleIdentifier` /
 `android.package` in `app.json` and the app name/icon.
 
-## Contributing
+## 🤝 Contributing
 
 Issues and PRs welcome — see [`CONTRIBUTING.md`](CONTRIBUTING.md).
 Please report vulnerabilities privately via GitHub Security Advisories
 (see [`SECURITY.md`](SECURITY.md)).
 
-## License
+## 📜 License
 
 MIT — see [`LICENSE`](LICENSE). Demo streams are public test/demo streams
 from their respective owners (Apple, Mux, Unified Streaming Platform);
