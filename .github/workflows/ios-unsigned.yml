@@ -30,8 +30,13 @@ jobs:
 
       - name: Build unsigned (.app device)
         run: |
-          xcodebuild -workspace ios/StreamFlow.xcworkspace \
-            -scheme StreamFlow \
+          set -euo pipefail
+          WORKSPACE=$(find ios -maxdepth 1 -name '*.xcworkspace' | head -n 1)
+          APP_NAME=$(basename "$WORKSPACE" .xcworkspace)
+          SCHEME=$(xcodebuild -list -workspace "$WORKSPACE" | awk '/Schemes:/{flag=1;next} flag && NF {print $1; exit}')
+          echo "workspace=$WORKSPACE scheme=$SCHEME app=$APP_NAME"
+          xcodebuild -workspace "$WORKSPACE" \
+            -scheme "$SCHEME" \
             -configuration Release \
             -sdk iphoneos \
             -derivedDataPath build \
@@ -39,14 +44,16 @@ jobs:
             CODE_SIGNING_REQUIRED=NO \
             CODE_SIGN_IDENTITY="" \
             build
+          echo "APP_NAME=$APP_NAME" >> "$GITHUB_ENV"
 
       - name: Package en .ipa
         run: |
+          set -euo pipefail
           mkdir -p Payload
-          cp -R "build/Build/Products/Release-iphoneos/StreamFlow.app" Payload/
-          zip -r StreamFlow-unsigned.ipa Payload
+          cp -R "build/Build/Products/Release-iphoneos/$APP_NAME.app" Payload/
+          zip -r valent1-streaming-unsigned.ipa Payload
 
       - uses: actions/upload-artifact@v7
         with:
-          name: StreamFlow-unsigned-ipa
-          path: StreamFlow-unsigned.ipa
+          name: valent1-streaming-unsigned-ipa
+          path: valent1-streaming-unsigned.ipa

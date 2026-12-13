@@ -1,7 +1,7 @@
 {
   "expo": {
-    "name": "StreamFlow",
-    "slug": "streamflow",
+    "name": "VALENT1 Streaming",
+    "slug": "valent1-streaming",
     "version": "1.0.3",
     "orientation": "default",
     "icon": "./assets/icon.png",
@@ -21,8 +21,8 @@
           "UIInterfaceOrientationLandscapeRight"
         ],
         "ITSAppUsesNonExemptEncryption": false,
-        "NSMicrophoneUsageDescription": "StreamFlow utilise le microphone pour la recherche vocale.",
-        "NSSpeechRecognitionUsageDescription": "StreamFlow utilise la reconnaissance vocale pour vous aider à trouver des films et séries rapidement."
+        "NSMicrophoneUsageDescription": "VALENT1 Streaming utilise le microphone pour la recherche vocale.",
+        "NSSpeechRecognitionUsageDescription": "VALENT1 Streaming utilise la reconnaissance vocale pour vous aider à trouver des films et séries rapidement."
       }
     },
     "android": {
@@ -60,8 +60,8 @@
       [
         "expo-speech-recognition",
         {
-          "microphonePermission": "StreamFlow utilise le microphone pour la recherche vocale.",
-          "speechRecognitionPermission": "StreamFlow utilise la reconnaissance vocale pour trouver des films et séries rapidement."
+          "microphonePermission": "VALENT1 Streaming utilise le microphone pour la recherche vocale.",
+          "speechRecognitionPermission": "VALENT1 Streaming utilise la reconnaissance vocale pour trouver des films et séries rapidement."
         }
       ],
       "expo-secure-store"

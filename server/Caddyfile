@@ -1,4 +1,4 @@
-# Generic StreamFlow backend. Set API_DOMAIN (server/.env) to your domain.
+# Generic VALENT1 Streaming backend. Set API_DOMAIN (server/.env) to your domain.
 # PocketBase is only reachable through Caddy; the HLS proxy and the
 # static catalogue are also served from the same origin.
 {$API_DOMAIN:localhost} {

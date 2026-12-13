@@ -1,157 +1,112 @@
-<div align="center">
-  <img src="assets/icon.png" alt="StreamFlow Logo" width="128">
-  <h1>✨ StreamFlow ✨</h1>
-  <p><strong>A cross-platform (iOS / Android / web) HLS streaming app template — custom player, offline downloads, favorites & watch history, voice search, and your own sources.</strong></p>
-</div>
+# VALENT1 Streaming
 
-Built with **Expo 57 + React Native 0.86 + TypeScript**.
+Une app de streaming en Expo / React Native (iOS, Android et web).
+Lecteur HLS custom, téléchargements hors-ligne, favoris et historique,
+et tu peux ajouter tes propres flux (.m3u8 / .mp4) directement dans l'app.
 
-It runs **fully locally out of the box** — a bundled demo catalogue of
-freely redistributable sample streams, no account and no server required.
-An optional PocketBase backend (accounts + sync) and a remote catalogue
-can be plugged in through environment variables when you need them.
+Le projet tourne tout seul en local : par défaut il y a un petit catalogue
+de démo avec des flux publics de test, aucun compte ni serveur requis.
+Si tu veux la synchro entre appareils, il y a un backend PocketBase
+optionnel dans `server/`.
 
-> This is a player/template project. Bring your own catalogue and only
-> play content you have the rights to distribute.
+> C'est un template pour lire des flux que tu as le droit de diffuser.
+> Ramène ton propre catalogue.
 
-## ⚙️ Features
+## Captures
 
-- **Custom HLS player** (`src/components/VideoPlayerView.tsx`) — adaptive
-  variants, audio/subtitle track selection from real playlist metadata,
-  ±10s seek, playback speed, Picture-in-Picture, background playback,
-  fullscreen orientation lock, progress tracking.
-- **Smart HLS resolution** (`src/api/hls.ts`) — detects master playlists
-  iOS rejects (direct `.vtt` subtitle tags) and falls back to the best
-  variant; optionally routes through a generic repair proxy (`server/hls`).
-- **Offline downloads** (`src/downloads`, `src/api/hlsOffline.ts`) —
-  resumable HLS downloads to a local server/file URIs, playable offline.
-- **Home / catalogue / profile** — 3D coverflow of featured series,
-  trending rails, full-text search with a precomputed index, voice search,
-  favorites, continue-watching, download management.
-- **Bring your own sources** — add any HLS/MP4 URL in
-  *Profile → Sources*; it is stored locally and merged into the catalogue.
-- **Optional accounts & sync** — PocketBase-backed sign-in with
-  favorites/history synchronization (`server/`), or guest mode with
-  everything stored on-device (AsyncStorage + SecureStore).
-- **Optional remote catalogue** — host `catalog.json` + `manifest.json`
-  anywhere; the app validates, caches and refreshes it automatically.
-- **Optional TMDB enrichment** — trending rails and episode stills when
-  a TMDB read token is configured.
+<p>
+  <img src="assets/screenshots/home.png" alt="Accueil" width="200">
+  <img src="assets/screenshots/detail.png" alt="Fiche détail et épisodes" width="200">
+  <img src="assets/screenshots/catalog.png" alt="Catalogue et recherche" width="200">
+  <img src="assets/screenshots/sources.png" alt="Ajouter ses propres sources" width="200">
+</p>
 
-## 🖼️ Screenshots
+Captures faites depuis le build web, en taille téléphone, avec un catalogue rempli.
 
-Captured from the Expo web build at phone size, with a populated catalogue:
-
-<table>
-  <tr>
-    <td align="center"><img src="assets/screenshots/home.png" width="280"/><br/><sub><b>Home</b></sub></td>
-    <td align="center"><img src="assets/screenshots/detail.png" width="280"/><br/><sub><b>Detail & episodes</b></sub></td>
-  </tr>
-  <tr>
-    <td align="center"><img src="assets/screenshots/catalog.png" width="280"/><br/><sub><b>Catalogue & search</b></sub></td>
-    <td align="center"><img src="assets/screenshots/sources.png" width="280"/><br/><sub><b>Your own sources</b></sub></td>
-  </tr>
-</table>
-
-## 🚀 Quick start
-
-Requirements: Node ≥ 18, and the Expo CLI via `npx` (no global install).
+## Lancer le projet
 
 ```bash
 git clone https://github.com/valthvn/valent1-streaming.git
 cd valent1-streaming
 npm install
-cp .env.example .env   # optional: blank values = local/demo mode
-npm start              # then open in Expo Go or a dev build
-npm run web            # or run the same UI in a browser at http://localhost:8081
+cp .env.example .env
+npm start
 ```
 
-Useful scripts:
+`npm run web` lance la même interface dans le navigateur.
+Pour les tests : `npm run typecheck`, `npm test` et `npm run test:server`.
 
-| Script | Description |
-| --- | --- |
-| `npm run typecheck` | `tsc --noEmit` |
-| `npm test` | Node test suite (`tests/*.test.cjs`) |
-| `npm run test:server` | Python tests for the server/proxy |
-| `npm run benchmark` | Catalogue/index micro-benchmarks |
-| `npx expo export` | Production JS bundle smoke test |
+## Configuration
 
-## 🔧 Configuration
+Tout se règle dans `.env` (voir `.env.example`), et tout est optionnel :
 
-All configuration is build-time, via `.env` (see [`.env.example`](.env.example)).
-`EXPO_PUBLIC_*` values are embedded in the app binary — never put a
-write-capable secret there.
+- `EXPO_PUBLIC_API_URL` : URL du backend PocketBase. Vide = mode invité, tout reste sur l'appareil.
+- `EXPO_PUBLIC_CATALOG_URL` : adresse où sont hébergés `catalog.json` et `manifest.json`. Par défaut : `<API_URL>/catalog`.
+- `EXPO_PUBLIC_HLS_PROXY_URL` : proxy de réparation HLS optionnel (voir `server/hls`).
+- `EXPO_PUBLIC_TMDB_READ_TOKEN` : token TMDB en lecture seule, pour les tendances et les images d'épisodes.
 
-| Variable | Purpose |
-| --- | --- |
-| `EXPO_PUBLIC_API_URL` | PocketBase base URL. Empty = guest/local mode, no accounts. |
-| `EXPO_PUBLIC_CATALOG_URL` | Remote catalogue base URL (`catalog.json` + `manifest.json`). Defaults to `<API_URL>/catalog`. |
-| `EXPO_PUBLIC_HLS_PROXY_URL` | Optional HLS repair proxy base (see `server/hls`). |
-| `EXPO_PUBLIC_TMDB_READ_TOKEN` | Optional TMDB read-only token for trending/stills. |
+Attention : les valeurs `EXPO_PUBLIC_*` finissent dans le binaire de l'app.
+N'y mets que des tokens en lecture seule.
 
-### Your own catalogue
+## Ton propre catalogue
 
-Either edit the bundled demo list in `src/data/demoCatalog.ts`, or host a
-catalogue remotely:
+Deux options : modifier la démo dans `src/data/demoCatalog.ts`,
+ou héberger ton catalogue ailleurs. Dans le deuxième cas, mets un
+`catalog.json` et un `manifest.json` sur ton serveur :
 
-1. Produce a `catalog.json` array of items matching `MediaItem`
-   (`src/types/media.ts`) — `id`, `title`, `type` (`movie|series|live`),
-   `streamUrl`, `posterUrl`, `backdropUrl`, `synopsis`, `genres`, `year`,
-   `matchScore`, `quality` (`4K HDR|1080p FHD|720p HD|EN DIRECT`),
-   `duration`, `ageRating`; series may add `episodeUrls: [{url, name}]`.
-2. Publish `manifest.json` next to it:
-   `{ "schemaVersion": 1, "version": "<sha256 of catalog.json>", "count": <n>, "updatedAt": "<ISO date>" }`.
-3. Set `EXPO_PUBLIC_CATALOG_URL=https://your-host/catalog` and rebuild.
-
-`node scripts/validate-catalog.cjs <file-or-url>` validates a catalogue
-against the same rules the app enforces at runtime.
-
-## 🗄️ Optional backend (`server/`)
-
-Docker Compose stack: PocketBase (accounts + sync collections), Caddy
-(single public entrypoint, automatic HTTPS), and an optional hardened
-HLS repair proxy that only fetches allowlisted hostnames.
-See [`server/README.md`](server/README.md) to self-host it.
-
-## 📁 Project structure
-
-```
-App.tsx                  # app shell: auth gate, tabs, player/detail overlays
-src/
-  api/                   # http, pocketbase, tmdb, hls resolution, offline HLS
-  components/            # Home / Detail / Search / Profile / player …
-  constants/             # theme + env-driven backend/tmdb config
-  data/                  # catalogue (demo, remote validation/cache, provider)
-  downloads/             # offline download manager
-  hooks/                 # auth, favorites, history, fonts, voice search…
-  playback/              # tracks, progress, orientation helpers
-  storage/               # local persistence (incl. user sources)
-  sync/                  # optional account synchronization
-server/                  # optional PocketBase + Caddy + HLS proxy stack
-tests/                   # node:test suites + python server tests
+```json
+{ "schemaVersion": 1, "version": "<sha256 de catalog.json>", "count": 42, "updatedAt": "2026-01-01T00:00:00Z" }
 ```
 
-See [`docs/design-system.md`](docs/design-system.md) for the visual tokens.
+Chaque entrée doit correspondre au type `MediaItem` dans `src/types/media.ts`.
+Pour vérifier un catalogue avant publication :
+`node scripts/validate-catalog.cjs <fichier ou URL>`.
 
-## 📱 Building native apps
+## Backend optionnel
 
-- **EAS Build**: `eas build --profile preview` (create your own Expo
-  project first — no project id is committed on purpose).
-- **Unsigned iOS IPA** (free Apple ID / sideloading): the
-  `iOS unsigned IPA` workflow in `.github/workflows/ios-unsigned.yml`
-  builds and uploads an unsigned `.ipa` artifact.
+`server/` contient un stack Docker prêt à déployer : PocketBase
+(comptes + synchro), Caddy devant (HTTPS auto), et un petit proxy HLS
+qui ne récupère que les domaines que tu autorises.
+La marche à suivre est dans [server/README.md](server/README.md).
 
-Before publishing your own build, change `bundleIdentifier` /
-`android.package` in `app.json` and the app name/icon.
+## Build
 
-## 🤝 Contributing
+- EAS Build : crée d'abord ton propre projet Expo, puis `eas build --profile preview`
+  (aucun identifiant de projet n'est commité ici, exprès).
+- IPA iOS non signé, sans compte Apple Developer : lance le workflow
+  **iOS unsigned IPA** dans l'onglet Actions, il dépose un `.ipa` en artifact.
 
-Issues and PRs welcome — see [`CONTRIBUTING.md`](CONTRIBUTING.md).
-Please report vulnerabilities privately via GitHub Security Advisories
-(see [`SECURITY.md`](SECURITY.md)).
+Avant de publier ta propre version, change le nom, l'icône et les
+identifiants (`bundleIdentifier` / `android.package`) dans `app.json`.
 
-## 📜 License
+## Structure du projet
 
-MIT — see [`LICENSE`](LICENSE). Demo streams are public test/demo streams
-from their respective owners (Apple, Mux, Unified Streaming Platform);
-posters in the demo catalogue are intentionally left blank.
+```
+App.tsx                  point d'entrée, navigation par onglets, lecteur et fiche en plein écran
+src/api/                 http, pocketbase, tmdb, résolution HLS, téléchargements HLS
+src/components/          accueil, détail, recherche, profil, lecteur vidéo
+src/constants/           thème et configuration (depuis .env)
+src/data/                catalogue de démo, validation/cache du catalogue distant
+src/downloads/           téléchargements hors-ligne
+src/hooks/               auth, favoris, historique, recherche vocale…
+src/playback/            pistes audio/sous-titres, progression, orientation
+src/storage/             stockage local (favoris, historique, sources ajoutées)
+src/sync/                synchro de compte optionnelle
+server/                  backend optionnel (PocketBase, Caddy, proxy HLS)
+tests/                   tests JS (node:test) et Python
+```
+
+Les tokens visuels (couleurs, polices, espacements) sont dans
+`src/constants/theme.ts`, documentés dans [docs/design-system.md](docs/design-system.md).
+
+## Contribution
+
+Les issues et les PR sont bienvenues, voir [CONTRIBUTING.md](CONTRIBUTING.md).
+Pour une faille de sécurité, passe par les GitHub Security Advisories
+plutôt qu'une issue publique, voir [SECURITY.md](SECURITY.md).
+
+## Licence
+
+MIT, voir [LICENSE](LICENSE). Les flux de démo sont des streams de test
+publics (Apple, Mux, Unified Streaming) ; les affiches de la démo sont
+volontairement vides.

@@ -65,7 +65,7 @@ def fetch_bytes(url, limit=1024 * 1024, prefix=False):
         if entry and entry[0] > time.monotonic():
             cache.move_to_end(key)
             return entry[1]
-    headers = {'User-Agent': 'StreamFlow-HLS/1.0', 'Referer': 'https://' + urllib.parse.urlsplit(url).hostname + '/'}
+    headers = {'User-Agent': 'VALENT1-Streaming-HLS/1.0', 'Referer': 'https://' + urllib.parse.urlsplit(url).hostname + '/'}
     if prefix:
         headers['Range'] = f'bytes=0-{limit - 1}'
     with opener.open(urllib.request.Request(url, headers=headers), timeout=12) as response:

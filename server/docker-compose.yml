@@ -1,7 +1,7 @@
 services:
   hls:
     image: python:3.12-alpine
-    container_name: streamflow-hls
+    container_name: valent1-streaming-hls
     restart: unless-stopped
     command: ["python", "-u", "/app/server.py"]
     user: "65534:65534"
@@ -23,7 +23,7 @@ services:
   pocketbase:
     # Pin a version/digest you have tested before production use.
     image: "${POCKETBASE_IMAGE:-ghcr.io/muchobien/pocketbase:latest}"
-    container_name: streamflow-pb
+    container_name: valent1-streaming-pb
     restart: unless-stopped
     ports:
       # Localhost only: administered via SSH, never exposed directly.
@@ -34,7 +34,7 @@ services:
 
   caddy:
     image: caddy:2-alpine
-    container_name: streamflow-caddy
+    container_name: valent1-streaming-caddy
     restart: unless-stopped
     ports:
       - "80:80"

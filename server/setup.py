@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""One-shot PocketBase setup for StreamFlow (favorites + watch history sync).
+"""One-shot PocketBase setup for VALENT1 Streaming (favorites + watch history sync).
 
 Usage (PocketBase must be reachable, e.g. on the same host as the stack):
     PB_ADMIN_EMAIL='admin@example.com' PB_ADMIN_PASS='...' python3 setup.py
