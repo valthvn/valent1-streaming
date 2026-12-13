@@ -36,6 +36,17 @@ can be plugged in through environment variables when you need them.
 - **Optional TMDB enrichment** — trending rails and episode stills when
   a TMDB read token is configured.
 
+## Screenshots
+
+Captured from the Expo web build at phone size, with a populated catalogue:
+
+<p>
+  <img src="assets/screenshots/home.png" alt="Home — featured series coverflow and popular movies" width="220">
+  <img src="assets/screenshots/detail.png" alt="Detail page — hero, episodes and plot" width="220">
+  <img src="assets/screenshots/catalog.png" alt="Catalogue — search and poster grid" width="220">
+  <img src="assets/screenshots/sources.png" alt="Profile — add your own HLS sources" width="220">
+</p>
+
 ## Quick start
 
 Requirements: Node ≥ 18, and the Expo CLI via `npx` (no global install).
@@ -46,6 +57,7 @@ cd valent1-streaming
 npm install
 cp .env.example .env   # optional: blank values = local/demo mode
 npm start              # then open in Expo Go or a dev build
+npm run web            # or run the same UI in a browser at http://localhost:8081
 ```
 
 Useful scripts:
