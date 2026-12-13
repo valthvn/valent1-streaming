@@ -33,7 +33,9 @@ jobs:
           set -euo pipefail
           WORKSPACE=$(find ios -maxdepth 1 -name '*.xcworkspace' | head -n 1)
           APP_NAME=$(basename "$WORKSPACE" .xcworkspace)
-          SCHEME=$(xcodebuild -list -workspace "$WORKSPACE" | awk '/Schemes:/{flag=1;next} flag && NF {print $1; exit}')
+          SCHEMES=$(xcodebuild -list -workspace "$WORKSPACE" | awk '/Schemes:/{flag=1;next} flag && NF {print $1}')
+          SCHEME=$(printf '%s\n' "$SCHEMES" | grep -x "$APP_NAME" | head -n 1 || true)
+          [ -n "$SCHEME" ] || SCHEME=$(printf '%s\n' "$SCHEMES" | head -n 1)
           echo "workspace=$WORKSPACE scheme=$SCHEME app=$APP_NAME"
           xcodebuild -workspace "$WORKSPACE" \
             -scheme "$SCHEME" \
@@ -50,7 +52,9 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p Payload
-          cp -R "build/Build/Products/Release-iphoneos/$APP_NAME.app" Payload/
+          APP_PATH=$(find build/Build/Products/Release-iphoneos -maxdepth 1 -name '*.app' | head -n 1)
+          echo "packaging $APP_PATH"
+          cp -R "$APP_PATH" Payload/
           zip -r valent1-streaming-unsigned.ipa Payload
 
       - uses: actions/upload-artifact@v7
