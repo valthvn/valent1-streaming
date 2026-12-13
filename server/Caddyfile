@@ -1,0 +1,39 @@
+# Generic StreamFlow backend. Set API_DOMAIN (server/.env) to your domain.
+# PocketBase is only reachable through Caddy; the HLS proxy and the
+# static catalogue are also served from the same origin.
+{$API_DOMAIN:localhost} {
+	header {
+		Cache-Control "private, no-store"
+		X-Content-Type-Options nosniff
+		Referrer-Policy no-referrer
+		X-Frame-Options DENY
+	}
+
+	# Optional HLS repair proxy (see hls/README.md). Only enable when
+	# HLS_ALLOWED_HOSTS is configured on the hls service.
+	handle /hls/* {
+		uri strip_prefix /hls
+		reverse_proxy hls:8080
+	}
+
+	# Static catalogue (catalog.json + manifest.json) when you host one
+	# from this server instead of EXPO_PUBLIC_CATALOG_URL. Treat these
+	# files as public: never put credentials or signed URLs in them.
+	handle /catalog/* {
+		uri strip_prefix /catalog
+		root * /var/www/catalog
+		header Cache-Control "public, max-age=300"
+		encode zstd gzip
+		file_server
+	}
+
+	handle /api/* {
+		reverse_proxy pocketbase:8090
+	}
+
+	handle /_* {
+		reverse_proxy pocketbase:8090
+	}
+
+	respond 404
+}

@@ -1,0 +1,20 @@
+name: Bug report
+description: Something is broken or misbehaving
+labels: [bug]
+body:
+  - type: textarea
+    attributes:
+      label: What happened?
+      description: Describe the bug and what you expected instead.
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: Steps to reproduce
+      placeholder: "1. ...\n2. ...\n3. ..."
+    validations:
+      required: true
+  - type: input
+    attributes:
+      label: Environment
+      placeholder: "iOS/Android version, Expo Go or dev build, backend configured?"

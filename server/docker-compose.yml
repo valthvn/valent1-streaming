@@ -1,0 +1,52 @@
+services:
+  hls:
+    image: python:3.12-alpine
+    container_name: streamflow-hls
+    restart: unless-stopped
+    command: ["python", "-u", "/app/server.py"]
+    user: "65534:65534"
+    read_only: true
+    mem_limit: 128m
+    cpus: 0.5
+    pids_limit: 64
+    cap_drop: ["ALL"]
+    security_opt: ["no-new-privileges:true"]
+    environment:
+      PYTHONDONTWRITEBYTECODE: "1"
+      # Comma-separated exact hostnames the proxy may fetch (required, fail closed).
+      HLS_ALLOWED_HOSTS: "${HLS_ALLOWED_HOSTS:?set HLS_ALLOWED_HOSTS in server/.env}"
+      # Public base URL of this proxy, e.g. https://api.example.com/hls
+      HLS_PUBLIC_BASE_URL: "${HLS_PUBLIC_BASE_URL:-}"
+    volumes:
+      - ./hls:/app:ro
+
+  pocketbase:
+    # Pin a version/digest you have tested before production use.
+    image: "${POCKETBASE_IMAGE:-ghcr.io/muchobien/pocketbase:latest}"
+    container_name: streamflow-pb
+    restart: unless-stopped
+    ports:
+      # Localhost only: administered via SSH, never exposed directly.
+      - "127.0.0.1:8090:8090"
+    volumes:
+      - ./pb_data:/pb_data
+    # Caddy remains the only public entrypoint (80/443).
+
+  caddy:
+    image: caddy:2-alpine
+    container_name: streamflow-caddy
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    environment:
+      API_DOMAIN: "${API_DOMAIN:-localhost}"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile
+      - ./catalog-public:/var/www/catalog:ro
+      - caddy_data:/data
+      - caddy_config:/config
+
+volumes:
+  caddy_data:
+  caddy_config:
